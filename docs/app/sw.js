@@ -1,5 +1,5 @@
 // Offline cache for the web version. Bump VERSION whenever app files change.
-const VERSION = "tasbih-cd0d754ea7";
+const VERSION = "tasbih-3b120df610";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./fonts/Amiri-Regular.ttf", "./fonts/Amiri-Bold.ttf",

@@ -123,6 +123,15 @@ header { display: flex; align-items: center; justify-content: space-between; gap
   flex: none; font-size: clamp(24px, 7.5vw, 36px); font-weight: 700; color: var(--gold-soft);
   text-align: center; line-height: 1.4; margin: 0 0 8px; padding: 0 8px;
 }
+.dhikr-block { flex: none; margin: 0 0 8px; text-align: center; }
+.dhikr-block .dhikr-text { margin: 0; }
+.dhikr-meaning { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.4; padding: 0 8px; }
+.dhikr-meaning:empty { display: none; }
+[dir="ltr"] .bead-row.right { justify-content: flex-end; }
+[dir="ltr"] .bead-row.left { justify-content: flex-start; }
+[dir="ltr"] .switch span::after { right: auto; left: 3px; }
+[dir="ltr"] .switch input:checked + span::after { transform: translateX(22px); }
+[lang="en"] .chip, [lang="en"] .tool, [lang="en"] .opt, [lang="en"] .stat { font-size: 15px; }
 .ring-wrap { position: relative; flex: none; width: var(--ring, 240px); height: var(--ring, 240px); }
 .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring-track { stroke: var(--ring-track); }
@@ -264,9 +273,9 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   <header>
     <div class="brand">
       <svg viewBox="18 14 64 82" aria-hidden="true" style="fill:var(--gold)"><circle cx="50" cy="22" r="4.6"/><circle cx="62" cy="25.2" r="4.6"/><circle cx="70.8" cy="34" r="4.6"/><circle cx="74" cy="46" r="4.6"/><circle cx="70.8" cy="58" r="4.6"/><circle cx="62" cy="66.8" r="4.6"/><circle cx="38" cy="66.8" r="4.6"/><circle cx="29.2" cy="58" r="4.6"/><circle cx="26" cy="46" r="4.6"/><circle cx="29.2" cy="34" r="4.6"/><circle cx="38" cy="25.2" r="4.6"/><circle cx="50" cy="70" r="6" style="fill:var(--gold-soft)"/><path d="M49 76 H51 V82 H49 Z M46 82 H54 L57 92 H43 Z"/></svg>
-      <h1>سبحة الذاكرين</h1>
+      <h1 data-i18n="appName">سبحة الذاكرين</h1>
     </div>
-    <button class="icon-btn" id="openSettings" aria-label="الإعدادات">
+    <button class="icon-btn" id="openSettings" data-i18n-aria="settings" aria-label="الإعدادات">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
     </button>
   </header>
@@ -275,13 +284,13 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
 
   <div class="seg-wrap">
     <div class="segment" role="tablist">
-      <button id="modeUp" role="tab">عدّ تصاعدي</button>
-      <button id="modeDown" role="tab">عدّ تنازلي</button>
+      <button id="modeUp" role="tab" data-i18n="modeUp">عدّ تصاعدي</button>
+      <button id="modeDown" role="tab" data-i18n="modeDown">عدّ تنازلي</button>
     </div>
   </div>
 
   <div class="stage" id="stage">
-    <p class="dhikr-text" id="dhikrText"></p>
+    <div class="dhikr-block" id="dhikrBlock"><p class="dhikr-text" id="dhikrText"></p><p class="dhikr-meaning" id="dhikrMeaning"></p></div>
     <div class="ring-wrap">
       <svg viewBox="0 0 200 200">
         <circle class="ring-track" cx="100" cy="100" r="90" fill="none" stroke-width="8"/>
@@ -293,19 +302,19 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
       </div>
     </div>
     <div class="stats">
-      <div class="stat">الدورات<b id="rounds">0</b></div>
-      <div class="stat">المجموع<b id="total">0</b></div>
+      <div class="stat"><span data-i18n="rounds">الدورات</span><b id="rounds">0</b></div>
+      <div class="stat"><span data-i18n="total">المجموع</span><b id="total">0</b></div>
     </div>
   </div>
 
   <div class="controls">
     <div class="tools">
-      <button class="tool" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>تراجع</button>
-      <button class="tool" id="targetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>العدد</button>
-      <button class="tool" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>تصفير</button>
+      <button class="tool" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span data-i18n="undo">تراجع</span></button>
+      <button class="tool" id="targetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span data-i18n="target">العدد</span></button>
+      <button class="tool" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="reset">تصفير</span></button>
     </div>
     <div class="bead-row" id="beadRow">
-      <button class="bead" id="bead" aria-label="سبّح">سبّح</button>
+      <button class="bead" id="bead" data-i18n="bead" data-i18n-aria="bead" aria-label="سبّح">سبّح</button>
     </div>
     <div class="hint" id="hint"></div>
   </div>
@@ -315,10 +324,10 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
 <div class="done" id="done">
   <div class="done-card">
     <svg viewBox="0 0 40 40"><g fill="none" stroke="#d4af6a" stroke-width="1.6"><path d="M20 3 L25 15 L37 20 L25 25 L20 37 L15 25 L3 20 L15 15 Z"/><path d="M8 8 L20 12.6 L32 8 L27.4 20 L32 32 L20 27.4 L8 32 L12.6 20 Z"/><circle cx="20" cy="20" r="4"/></g></svg>
-    <h2>تمّ بحمد الله</h2>
+    <h2 data-i18n="doneTitle">تمّ بحمد الله</h2>
     <p id="doneMsg">أتممت العدد المحدد</p>
-    <button class="primary" id="restartBtn">ابدأ من جديد</button>
-    <button class="ghost" id="closeDoneBtn">إغلاق</button>
+    <button class="primary" id="restartBtn" data-i18n="restart">ابدأ من جديد</button>
+    <button class="ghost" id="closeDoneBtn" data-i18n="close">إغلاق</button>
   </div>
 </div>
 
@@ -328,7 +337,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
     <h2 id="confirmTitle"></h2>
     <p id="confirmMsg"></p>
     <button class="primary" id="confirmOk"></button>
-    <button class="ghost" id="confirmCancel">إلغاء</button>
+    <button class="ghost" id="confirmCancel" data-i18n="cancel">إلغاء</button>
   </div>
 </div>
 
@@ -345,80 +354,88 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
     <button class="opt" data-preset="100">100</button>
     <button class="opt" data-preset="1000">1000</button>
   </div>
-  <button class="primary" id="saveTarget">ابدأ</button>
-  <button class="ghost" data-close>إلغاء</button>
+  <button class="primary" id="saveTarget" data-i18n="start">ابدأ</button>
+  <button class="ghost" data-close data-i18n="cancel">إلغاء</button>
 </div>
 
 <!-- Custom dhikr sheet -->
 <div class="sheet" id="dhikrSheet">
   <div class="grab"></div>
-  <h3>ذكر خاص</h3>
-  <input class="num-input text-input" id="dhikrInput" type="text" maxlength="60" placeholder="اكتب الذكر هنا">
+  <h3 data-i18n="customDhikr">ذكر خاص</h3>
+  <input class="num-input text-input" id="dhikrInput" type="text" maxlength="60" data-i18n-ph="dhikrPh" placeholder="اكتب الذكر هنا">
   <div style="height:14px"></div>
-  <button class="primary" id="saveDhikr">إضافة</button>
-  <button class="ghost" data-close>إلغاء</button>
+  <button class="primary" id="saveDhikr" data-i18n="add">إضافة</button>
+  <button class="ghost" data-close data-i18n="cancel">إلغاء</button>
 </div>
 
 <!-- Settings sheet -->
 <div class="sheet" id="settingsSheet">
   <div class="grab"></div>
-  <h3>الإعدادات</h3>
+  <h3 data-i18n="settings">الإعدادات</h3>
 
   <div class="field">
-    <span class="field-label">موضع زر التسبيح</span>
-    <div class="opts" data-setting="hand">
-      <button class="opt" data-value="right">يد يمنى</button>
-      <button class="opt" data-value="center">وسط</button>
-      <button class="opt" data-value="left">يد يسرى</button>
+    <span class="field-label" data-i18n="langLabel">اللغة · Language</span>
+    <div class="opts" data-setting="lang">
+      <button class="opt" data-value="ar">العربية</button>
+      <button class="opt" data-value="en">English</button>
     </div>
   </div>
 
   <div class="field">
-    <div class="row"><span class="field-label" style="margin:0">حجم الزر</span><span id="sizeVal" style="color:var(--muted)"></span></div>
+    <span class="field-label" data-i18n="handLabel">موضع زر التسبيح</span>
+    <div class="opts" data-setting="hand">
+      <button class="opt" data-value="right" data-i18n="handRight">يد يمنى</button>
+      <button class="opt" data-value="center" data-i18n="handCenter">وسط</button>
+      <button class="opt" data-value="left" data-i18n="handLeft">يد يسرى</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="row"><span class="field-label" style="margin:0" data-i18n="sizeLabel">حجم الزر</span><span id="sizeVal" style="color:var(--muted)"></span></div>
     <input type="range" id="sizeRange" min="110" max="230" step="10">
   </div>
 
   <div class="field">
     <div class="row">
-      <div><span class="field-label" style="margin:0">التسبيح بالنقر في أي مكان</span><div class="field-note">المس الشاشة كلها للعدّ دون النظر للزر</div></div>
+      <div><span class="field-label" style="margin:0" data-i18n="tapLabel">التسبيح بالنقر في أي مكان</span><div class="field-note" data-i18n="tapNote">المس الشاشة كلها للعدّ دون النظر للزر</div></div>
       <label class="switch"><input type="checkbox" data-toggle="tapAnywhere"><span></span></label>
     </div>
   </div>
 
   <div class="field" id="volumeField">
     <div class="row">
-      <div><span class="field-label" style="margin:0">التسبيح بأزرار الصوت</span><div class="field-note">رفع الصوت يعدّ، وخفضه يتراجع</div></div>
+      <div><span class="field-label" style="margin:0" data-i18n="volLabel">التسبيح بأزرار الصوت</span><div class="field-note" data-i18n="volNote">رفع الصوت يعدّ، وخفضه يتراجع</div></div>
       <label class="switch"><input type="checkbox" data-toggle="volumeKeys"><span></span></label>
     </div>
   </div>
 
   <div class="field">
     <div class="row">
-      <div><span class="field-label" style="margin:0">اهتزاز خفيف مع كل تسبيحة</span></div>
+      <div><span class="field-label" style="margin:0" data-i18n="tickLabel">اهتزاز خفيف مع كل تسبيحة</span></div>
       <label class="switch"><input type="checkbox" data-toggle="tickVibe"><span></span></label>
     </div>
   </div>
 
   <div class="field">
-    <span class="field-label">التنبيه عند انتهاء العدد</span>
+    <span class="field-label" data-i18n="alertLabel">التنبيه عند انتهاء العدد</span>
     <div class="opts" data-setting="alert">
-      <button class="opt" data-value="vibe">اهتزاز</button>
-      <button class="opt" data-value="vibeSound">اهتزاز وصوت</button>
+      <button class="opt" data-value="vibe" data-i18n="alertVibe">اهتزاز</button>
+      <button class="opt" data-value="vibeSound" data-i18n="alertVibeSound">اهتزاز وصوت</button>
     </div>
   </div>
 
   <div class="field">
-    <span class="field-label">المظهر</span>
+    <span class="field-label" data-i18n="themeLabel">المظهر</span>
     <div class="opts" data-setting="theme">
-      <button class="opt" data-value="night">ليلي</button>
-      <button class="opt" data-value="day">نهاري</button>
+      <button class="opt" data-value="night" data-i18n="themeNight">ليلي</button>
+      <button class="opt" data-value="day" data-i18n="themeDay">نهاري</button>
     </div>
   </div>
 
   <div class="field">
-    <button class="ghost" id="clearTotal" style="margin:0">تصفير المجموع الكلي والدورات</button>
+    <button class="ghost" id="clearTotal" style="margin:0" data-i18n="clearTotal">تصفير المجموع الكلي والدورات</button>
   </div>
-  <button class="primary" data-close style="margin-top:6px">تم</button>
+  <button class="primary" data-close style="margin-top:6px" data-i18n="done">تم</button>
 </div>
 
 <script>
@@ -427,16 +444,62 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   var native = window.Android || null;
   var CIRC = 2 * Math.PI * 90;
 
-  var DEFAULT_DHIKR = [
-    "سبحان الله", "الحمد لله", "الله أكبر", "لا إله إلا الله",
-    "أستغفر الله", "سبحان الله وبحمده", "لا حول ولا قوة إلا بالله", "اللهم صلّ على محمد"
+  // Built-in adhkar: Arabic text, English transliteration (chip label) and meaning
+  var DHIKR = [
+    { ar: "سبحان الله", tr: "Subhan Allah", en: "Glory be to Allah" },
+    { ar: "الحمد لله", tr: "Alhamdulillah", en: "All praise is due to Allah" },
+    { ar: "الله أكبر", tr: "Allahu Akbar", en: "Allah is the Greatest" },
+    { ar: "لا إله إلا الله", tr: "La ilaha illa Allah", en: "There is no god but Allah" },
+    { ar: "أستغفر الله", tr: "Astaghfirullah", en: "I seek Allah's forgiveness" },
+    { ar: "سبحان الله وبحمده", tr: "Subhan Allah wa bihamdih", en: "Glory and praise be to Allah" },
+    { ar: "لا حول ولا قوة إلا بالله", tr: "La hawla wa la quwwata illa billah", en: "There is no power or strength except through Allah" },
+    { ar: "اللهم صلّ على محمد", tr: "Allahumma salli ala Muhammad", en: "O Allah, send blessings upon Muhammad" }
   ];
+  var DEFAULT_DHIKR = DHIKR.map(function (d) { return d.ar; });
+
+  var STRINGS = {
+    ar: {
+      appName: "سبحة الذاكرين", settings: "الإعدادات", modeUp: "عدّ تصاعدي", modeDown: "عدّ تنازلي",
+      rounds: "الدورات", total: "المجموع", undo: "تراجع", target: "العدد", reset: "تصفير", bead: "سبّح",
+      doneTitle: "تمّ بحمد الله", restart: "ابدأ من جديد", close: "إغلاق", cancel: "إلغاء", start: "ابدأ",
+      customDhikr: "ذكر خاص", dhikrPh: "اكتب الذكر هنا", add: "إضافة", addChip: "+ ذكر خاص",
+      langLabel: "اللغة · Language", handLabel: "موضع زر التسبيح", handRight: "يد يمنى", handCenter: "وسط", handLeft: "يد يسرى",
+      sizeLabel: "حجم الزر", tapLabel: "التسبيح بالنقر في أي مكان", tapNote: "المس الشاشة كلها للعدّ دون النظر للزر",
+      volLabel: "التسبيح بأزرار الصوت", volNote: "رفع الصوت يعدّ، وخفضه يتراجع", tickLabel: "اهتزاز خفيف مع كل تسبيحة",
+      alertLabel: "التنبيه عند انتهاء العدد", alertVibe: "اهتزاز", alertVibeSound: "اهتزاز وصوت",
+      themeLabel: "المظهر", themeNight: "ليلي", themeDay: "نهاري", clearTotal: "تصفير المجموع الكلي والدورات", done: "تم",
+      remainingOf: "متبقٍّ من {n}", of: "من {n}", targetDown: "العدّ التنازلي يبدأ من", targetUp: "عدد التسبيحات في الدورة",
+      hintTap: "المس أي مكان للتسبيح", hintVol: "أزرار الصوت مفعّلة",
+      doneMsg: "أتممت {n} من «{d}»", deleteTitle: "حذف هذا الذكر؟", deleteOk: "حذف",
+      clearTitle: "تصفير المجموع الكلي؟", clearMsg: "سيُصفَّر المجموع الكلي وعدد الدورات، ولا يمكن التراجع.", clearOk: "تصفير"
+    },
+    en: {
+      appName: "Tasbih", settings: "Settings", modeUp: "Count up", modeDown: "Count down",
+      rounds: "Rounds", total: "Total", undo: "Undo", target: "Target", reset: "Reset", bead: "Tap",
+      doneTitle: "Alhamdulillah, done", restart: "Start again", close: "Close", cancel: "Cancel", start: "Start",
+      customDhikr: "Custom dhikr", dhikrPh: "Type your dhikr", add: "Add", addChip: "+ Custom",
+      langLabel: "Language · اللغة", handLabel: "Button position", handRight: "Right hand", handCenter: "Center", handLeft: "Left hand",
+      sizeLabel: "Button size", tapLabel: "Tap anywhere to count", tapNote: "Touch anywhere on the screen without looking at the button",
+      volLabel: "Count with volume keys", volNote: "Volume up counts, volume down undoes", tickLabel: "Light vibration on each count",
+      alertLabel: "Alert when target is reached", alertVibe: "Vibrate", alertVibeSound: "Vibrate + sound",
+      themeLabel: "Theme", themeNight: "Night", themeDay: "Day", clearTotal: "Reset total and rounds", done: "Done",
+      remainingOf: "left of {n}", of: "of {n}", targetDown: "Count down from", targetUp: "Counts per round",
+      hintTap: "Tap anywhere to count", hintVol: "Volume keys on",
+      doneMsg: "You completed {n} × {d}", deleteTitle: "Delete this dhikr?", deleteOk: "Delete",
+      clearTitle: "Reset total?", clearMsg: "Your total and rounds will go back to zero. This can't be undone.", clearOk: "Reset"
+    }
+  };
+
+  function detectLang() {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "ar";
+    return /^ar\b/i.test(l) ? "ar" : "en";
+  }
 
   var defaults = {
     mode: "up", target: 33, count: 0, rounds: 0, total: 0,
     dhikrIndex: 0, custom: [],
     hand: "center", size: 160, tapAnywhere: false, volumeKeys: false,
-    tickVibe: true, alert: "vibeSound", theme: "night"
+    tickVibe: true, alert: "vibeSound", theme: "night", lang: ""
   };
 
   var s = load();
@@ -455,7 +518,37 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   function save() { try { localStorage.setItem("tasbih-state", JSON.stringify(s)); } catch (e) {} }
 
   var $ = function (id) { return document.getElementById(id); };
-  function toArabicDigits(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  if (s.lang !== "ar" && s.lang !== "en") s.lang = detectLang();
+  try {  // a link like app/?lang=en opens in that language
+    var qLang = new URLSearchParams(location.search).get("lang");
+    if (qLang === "ar" || qLang === "en") s.lang = qLang;
+  } catch (e) {}
+
+  function t(key, vars) {
+    var str = (STRINGS[s.lang] && STRINGS[s.lang][key]) || STRINGS.ar[key] || key;
+    if (vars) for (var k in vars) str = str.replace("{" + k + "}", vars[k]);
+    return str;
+  }
+  // Arabic-Indic digits in Arabic, Western digits in English
+  function num(n) {
+    if (s.lang !== "ar") return String(n);
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+  }
+  // Label shown on a chip: transliteration in English for built-in adhkar
+  function dhikrLabel(i) {
+    if (i < DHIKR.length && s.lang === "en") return DHIKR[i].tr;
+    return allDhikr()[i];
+  }
+
+  function applyLang() {
+    var html = document.documentElement;
+    html.lang = s.lang;
+    html.dir = s.lang === "ar" ? "rtl" : "ltr";
+    document.title = t("appName");
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+  }
 
   function allDhikr() { return DEFAULT_DHIKR.concat(s.custom); }
 
@@ -480,12 +573,12 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
     allDhikr().forEach(function (d, i) {
       var b = document.createElement("button");
       b.className = "chip" + (i === s.dhikrIndex ? " active" : "");
-      b.textContent = d;
+      b.textContent = dhikrLabel(i);
       b.onclick = function () { s.dhikrIndex = i; save(); renderChips(); render(); };
       if (i >= DEFAULT_DHIKR.length) {
         var t; b.addEventListener("touchstart", function () {
           t = setTimeout(function () {
-            askConfirm("حذف هذا الذكر؟", "«" + d + "»", "حذف", function () {
+            askConfirm(t("deleteTitle"), "«" + d + "»", t("deleteOk"), function () {
               s.custom.splice(i - DEFAULT_DHIKR.length, 1);
               if (s.dhikrIndex >= allDhikr().length) s.dhikrIndex = 0;
               save(); renderChips(); render();
@@ -497,7 +590,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
       wrap.appendChild(b);
     });
     var add = document.createElement("button");
-    add.className = "chip"; add.textContent = "+ ذكر خاص";
+    add.className = "chip"; add.textContent = t("addChip");
     add.onclick = function () { $("dhikrInput").value = ""; openSheet("dhikrSheet"); };
     wrap.appendChild(add);
     var active = wrap.querySelector(".chip.active");
@@ -508,6 +601,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
     var list = allDhikr();
     if (s.dhikrIndex >= list.length) s.dhikrIndex = 0;
     $("dhikrText").textContent = list[s.dhikrIndex];
+    $("dhikrMeaning").textContent = (s.lang === "en" && s.dhikrIndex < DHIKR.length) ? DHIKR[s.dhikrIndex].en : "";
     $("modeUp").classList.toggle("active", s.mode === "up");
     $("modeDown").classList.toggle("active", s.mode === "down");
 
@@ -516,22 +610,22 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
       var remaining = Math.max(0, s.target - s.count);
       shown = remaining;
       progress = s.target ? s.count / s.target : 0;
-      sub = "متبقٍّ من " + toArabicDigits(s.target);
+      sub = t("remainingOf", { n: num(s.target) });
     } else {
       shown = s.count;
       progress = s.target ? s.count / s.target : 0;
-      sub = "من " + toArabicDigits(s.target);
+      sub = t("of", { n: num(s.target) });
     }
-    $("count").textContent = toArabicDigits(shown);
+    $("count").textContent = num(shown);
     $("sub").textContent = sub;
     $("ringBar").style.strokeDashoffset = String(CIRC * (1 - Math.min(1, progress)));
-    $("rounds").textContent = toArabicDigits(s.rounds);
-    $("total").textContent = toArabicDigits(s.total);
-    $("targetTitle").textContent = s.mode === "down" ? "العدّ التنازلي يبدأ من" : "عدد التسبيحات في الدورة";
+    $("rounds").textContent = num(s.rounds);
+    $("total").textContent = num(s.total);
+    $("targetTitle").textContent = s.mode === "down" ? t("targetDown") : t("targetUp");
 
     var hints = [];
-    if (s.tapAnywhere) hints.push("المس أي مكان للتسبيح");
-    if (s.volumeKeys) hints.push("أزرار الصوت مفعّلة");
+    if (s.tapAnywhere) hints.push(t("hintTap"));
+    if (s.volumeKeys) hints.push(t("hintVol"));
     $("hint").textContent = hints.join(" · ");
     fitLayout();
   }
@@ -544,18 +638,20 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
     var stage = $("stage");
     var cs = getComputedStyle(stage);
     var avail = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
-      - $("dhikrText").offsetHeight - 8 - stage.querySelector(".stats").offsetHeight - 12;
+      - $("dhikrBlock").offsetHeight - 8 - stage.querySelector(".stats").offsetHeight - 12;
     var ring = Math.max(64, Math.min(w * 0.68, 290, avail));
     document.documentElement.style.setProperty("--ring", Math.floor(ring) + "px");
   }
   window.addEventListener("resize", fitLayout);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitLayout(); });
 
+  var appliedLang = null;
   function applySettings() {
     document.documentElement.setAttribute("data-theme", s.theme);
+    if (appliedLang !== s.lang) { appliedLang = s.lang; applyLang(); renderChips(); }
     $("beadRow").className = "bead-row " + s.hand;
     $("sizeRange").value = s.size;
-    $("sizeVal").textContent = toArabicDigits(s.size);
+    $("sizeVal").textContent = num(s.size);
     document.querySelectorAll("[data-setting]").forEach(function (g) {
       var key = g.getAttribute("data-setting");
       g.querySelectorAll(".opt").forEach(function (o) {
@@ -584,7 +680,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
       if (s.mode === "down") {
         finished = true;
         save(); render();
-        $("doneMsg").textContent = "أتممت " + toArabicDigits(s.target) + " من «" + allDhikr()[s.dhikrIndex] + "»";
+        $("doneMsg").textContent = t("doneMsg", { n: num(s.target), d: dhikrLabel(s.dhikrIndex) });
         $("done").classList.add("show");
         return;
       }
@@ -696,7 +792,7 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   });
   $("sizeRange").oninput = function () { s.size = parseInt(this.value, 10); save(); applySettings(); };
   $("clearTotal").onclick = function () {
-    askConfirm("تصفير المجموع الكلي؟", "سيُصفَّر المجموع الكلي وعدد الدورات، ولا يمكن التراجع.", "تصفير", function () {
+    askConfirm(t("clearTitle"), t("clearMsg"), t("clearOk"), function () {
       s.total = 0; s.rounds = 0; save(); render();
     });
   };
