@@ -6,8 +6,8 @@
 
 <p align="center">
   A free digital dhikr counter for Android and the web, with a calm Islamic design.<br>
-  <a href="https://ahmedelsayedsaleh.github.io/tasbih/?lang=en"><b>Website</b></a> ·
-  <a href="https://ahmedelsayedsaleh.github.io/tasbih/app/?lang=en"><b>Web app</b></a> ·
+  <a href="https://tasbih-zikr.vercel.app/?lang=en"><b>Website</b></a> ·
+  <a href="https://tasbih-zikr.vercel.app/app/?lang=en"><b>Web app</b></a> ·
   <a href="https://github.com/AhmedElSayedSaleh/tasbih/releases/latest/download/Tasbih.apk"><b>Download APK</b></a> ·
   <a href="#العربية"><b>العربية</b></a>
 </p>
@@ -24,11 +24,11 @@
 - **Adhkar:** built-in adhkar with transliteration and meaning, plus your own.
 - **Night and day themes**, the screen stays on while counting, and your counts are saved.
 - **Arabic and English**, chosen automatically from your device language.
-- No ads, no tracking, works offline. See the [privacy policy](https://ahmedelsayedsaleh.github.io/tasbih/privacy-en.html).
+- No ads, no tracking, works offline. See the [privacy policy](https://tasbih-zikr.vercel.app/privacy-en.html).
 
 ### Install
 - **Android 7+:** download [`Tasbih.apk`](https://github.com/AhmedElSayedSaleh/tasbih/releases/latest/download/Tasbih.apk), open it, and allow installs from this source if asked.
-- **iPhone or computer:** open the [web app](https://ahmedelsayedsaleh.github.io/tasbih/app/?lang=en) and choose “Add to Home Screen”.
+- **iPhone or computer:** open the [web app](https://tasbih-zikr.vercel.app/app/?lang=en) and choose “Add to Home Screen”.
 
 ### Build from source
 ```bash
@@ -57,8 +57,8 @@ The Amiri font is licensed under the [SIL Open Font License 1.1](app/assets/font
 
 سبحة إلكترونية مجانية لأندرويد والويب بتصميم إسلامي هادئ، بدون إعلانات وتعمل بدون إنترنت.
 
-- **الموقع:** https://ahmedelsayedsaleh.github.io/tasbih/
-- **نسخة الويب:** https://ahmedelsayedsaleh.github.io/tasbih/app/
+- **الموقع:** https://tasbih-zikr.vercel.app/
+- **نسخة الويب:** https://tasbih-zikr.vercel.app/app/
 - **تحميل APK:** [Tasbih.apk](https://github.com/AhmedElSayedSaleh/tasbih/releases/latest/download/Tasbih.apk)
 
 ### المزايا
@@ -69,7 +69,7 @@ The Amiri font is licensed under the [SIL Open Font License 1.1](app/assets/font
 - **أذكار جاهزة** وإمكانية إضافة أذكارك.
 - **مظهر ليلي ونهاري**، والشاشة تبقى مضاءة، وأعدادك محفوظة.
 - **عربي وإنجليزي** تلقائيًا حسب لغة الجهاز.
-- لا يجمع أي بيانات. انظر [سياسة الخصوصية](https://ahmedelsayedsaleh.github.io/tasbih/privacy.html).
+- لا يجمع أي بيانات. انظر [سياسة الخصوصية](https://tasbih-zikr.vercel.app/privacy.html).
 
 ### البناء
 ```bash
