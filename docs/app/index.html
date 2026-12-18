@@ -818,8 +818,18 @@ input[type="range"] { width: 100%; accent-color: var(--gold); }
   if (!native) {
     $("volumeField").style.display = "none";  // browsers can't capture the volume keys
     s.volumeKeys = false;
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+    var secure = location.protocol === "https:" || location.hostname === "localhost";
+    if ("serviceWorker" in navigator && secure) {
+      // When an updated worker takes over (e.g. replacing the old cache-first one),
+      // reload once so the user sees the new version right away.
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (hadController && !reloaded) { reloaded = true; location.reload(); }
+      });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then(function (reg) { reg.update(); })
+        .catch(function () {});
     }
     // Keep the screen on while counting, like the Android app
     var wakeLock = null;

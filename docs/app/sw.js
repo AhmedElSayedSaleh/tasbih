@@ -1,5 +1,8 @@
-// Offline cache for the web version. Bump VERSION whenever app files change.
-const VERSION = "tasbih-3b120df610";
+// Offline support for the web version.
+// Pages: network first (so updates show up at once), cache as the offline fallback.
+// Fonts and icons: cache first (they rarely change).
+// VERSION is replaced by build-site.sh with a hash of the app files.
+const VERSION = "tasbih-b684d448a4";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./fonts/Amiri-Regular.ttf", "./fonts/Amiri-Bold.ttf",
@@ -18,14 +21,33 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Cache first, then network (and remember what we fetched).
+function isPage(req) {
+  return req.mode === "navigate" || /\/(index\.html)?$/.test(new URL(req.url).pathname) ||
+    new URL(req.url).pathname.endsWith(".webmanifest");
+}
+
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+
+  if (isPage(req)) {
+    e.respondWith(
+      fetch(req, { cache: "no-cache" }).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(new URL(req.url).pathname, copy));
+        }
+        return res;
+      }).catch(() => caches.match(new URL(req.url).pathname).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((res) => {
-      if (res.ok && new URL(e.request.url).origin === location.origin) {
+    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res.ok) {
         const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(e.request, copy));
+        caches.open(VERSION).then((c) => c.put(req, copy));
       }
       return res;
     }))
