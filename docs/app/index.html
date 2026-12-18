@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>سبحة الذاكرين</title>
+<meta name="theme-color" content="#0b2a26">
+<meta name="description" content="سبحة إلكترونية للذكر: عدّ تصاعدي وتنازلي مع تنبيه بالاهتزاز عند الانتهاء.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سبحة">
+<style>
+@font-face { font-family: "Amiri"; src: url("fonts/Amiri-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Amiri"; src: url("fonts/Amiri-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --bg: #0b2a26;
+  --bg-2: #0f3631;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --line: rgba(212, 175, 106, 0.28);
+  --gold: #d4af6a;
+  --gold-soft: #e9d4a4;
+  --text: #f3ecdc;
+  --muted: #a9b9b2;
+  --bead-1: #1f6b5e;
+  --bead-2: #0d4038;
+  --bead-text: #e9d4a4;
+  --bead-shine: 0.35;
+  --bead-inner: rgba(0, 0, 0, 0.3);
+  --bead-ring: rgba(212, 175, 106, 0.28);
+  --bead-dash: rgba(212, 175, 106, 0.45);
+  --ring-track: rgba(212, 175, 106, 0.14);
+  --pattern-op: 0.07;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="day"] {
+  --bg: #f5efe1;
+  --bg-2: #ece2cb;
+  --surface: rgba(15, 54, 49, 0.05);
+  --surface-2: rgba(15, 54, 49, 0.09);
+  --line: rgba(140, 104, 40, 0.3);
+  --gold: #9a7429;
+  --gold-soft: #7a5a1c;
+  --text: #17322d;
+  --muted: #5f716b;
+  --bead-1: #fffaf0;
+  --bead-2: #e6d3a8;
+  --bead-text: #7a5a1c;
+  --bead-shine: 0.9;
+  --bead-inner: rgba(154, 116, 41, 0.25);
+  --bead-ring: rgba(154, 116, 41, 0.45);
+  --bead-dash: rgba(154, 116, 41, 0.5);
+  --ring-track: rgba(154, 116, 41, 0.16);
+  --pattern-op: 0.09;
+  --shadow: 0 10px 24px rgba(60, 45, 10, 0.18);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  color: var(--text);
+  background: radial-gradient(120% 80% at 50% 0%, var(--bg-2), var(--bg) 70%);
+  overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.pattern {
+  position: fixed; inset: 0; pointer-events: none; opacity: var(--pattern-op);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af6a' stroke-width='1.2'%3E%3Cpath d='M40 8 L49 31 L72 40 L49 49 L40 72 L31 49 L8 40 L31 31 Z'/%3E%3Cpath d='M17.4 17.4 L40 26.8 L62.6 17.4 L53.2 40 L62.6 62.6 L40 53.2 L17.4 62.6 L26.8 40 Z'/%3E%3Ccircle cx='40' cy='40' r='6'/%3E%3Cpath d='M0 0 L8 8 M80 0 L72 8 M0 80 L8 72 M80 80 L72 72'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.app {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+/* Header */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 30px; height: 30px; }
+.brand h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--gold-soft); letter-spacing: 0; white-space: nowrap; }
+@media (max-width: 300px) { .brand h1 { font-size: 20px; } }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--gold-soft);
+  display: grid; place-items: center; cursor: pointer;
+}
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:active { background: var(--surface-2); }
+
+/* Dhikr chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font: inherit; font-size: 16px; cursor: pointer; white-space: nowrap;
+}
+.chip.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 700; }
+
+/* Mode switch */
+.segment {
+  margin: 12px auto 0; display: inline-flex; padding: 4px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.segment button {
+  font: inherit; font-size: 16px; border: 0; background: transparent; color: var(--muted);
+  padding: 6px 18px; border-radius: 10px; cursor: pointer;
+}
+.segment button.active { background: var(--surface-2); color: var(--gold-soft); font-weight: 700; }
+.seg-wrap { text-align: center; }
+
+/* Counter stage */
+.stage {
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 0; overflow: hidden; padding: 8px 0;
+}
+.dhikr-text {
+  flex: none; font-size: clamp(24px, 7.5vw, 36px); font-weight: 700; color: var(--gold-soft);
+  text-align: center; line-height: 1.4; margin: 0 0 8px; padding: 0 8px;
+}
+.ring-wrap { position: relative; flex: none; width: var(--ring, 240px); height: var(--ring, 240px); }
+.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { stroke: var(--ring-track); }
+.ring-bar { stroke: var(--gold); transition: stroke-dashoffset 0.25s ease; stroke-linecap: round; }
+.ring-center {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.count {
+  font-size: calc(var(--ring, 240px) * 0.32); font-weight: 700; line-height: 1; color: var(--text);
+  font-variant-numeric: tabular-nums; transition: transform 0.12s ease;
+}
+.count.bump { transform: scale(1.06); }
+.sub { margin-top: 10px; font-size: 17px; color: var(--muted); }
+.stats { flex: none; display: flex; gap: 10px; margin-top: 12px; }
+.stat {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 12px;
+  padding: 4px 14px; font-size: 15px; color: var(--muted);
+}
+.stat b { color: var(--gold-soft); font-weight: 700; margin-inline-start: 4px; }
+
+/* Controls */
+.controls { flex: none; display: flex; flex-direction: column; gap: 12px; }
+header, .chips, .seg-wrap { flex: none; }
+.tools { display: flex; justify-content: center; gap: 10px; }
+.tool {
+  display: flex; align-items: center; gap: 6px; font: inherit; font-size: 15px;
+  padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); cursor: pointer;
+}
+.tool svg { width: 18px; height: 18px; color: var(--gold); }
+.tool:active { background: var(--surface-2); }
+
+.bead-row { display: flex; padding: 0 6px; }
+.bead-row.right { justify-content: flex-start; }  /* RTL: start = right */
+.bead-row.center { justify-content: center; }
+.bead-row.left { justify-content: flex-end; }
+.bead {
+  --size: 150px;
+  width: var(--size); height: var(--size); border-radius: 50%; border: 0; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,var(--bead-shine)), transparent 38%),
+              radial-gradient(circle at 50% 55%, var(--bead-1), var(--bead-2) 75%);
+  box-shadow: var(--shadow), inset 0 -8px 18px var(--bead-inner), 0 0 0 3px var(--bead-ring);
+  color: var(--bead-text); font: inherit; font-size: 22px; font-weight: 700;
+  display: grid; place-items: center; transition: transform 0.08s ease;
+  position: relative;
+}
+.bead::after {
+  content: ""; position: absolute; inset: 10px; border-radius: 50%;
+  border: 1.5px dashed var(--bead-dash);
+}
+.bead:active, .bead.pressed { transform: scale(0.94); }
+.hint { text-align: center; font-size: 14px; color: var(--muted); }
+.hint:empty { display: none; }
+
+/* Completion overlay */
+.done {
+  position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 30;
+  background: rgba(5, 20, 18, 0.72); backdrop-filter: blur(4px);
+}
+.done.show { display: flex; animation: fade 0.3s ease; }
+.done-card {
+  text-align: center; padding: 28px 26px; border-radius: 24px; max-width: 320px; width: calc(100% - 32px);
+  background: var(--bg-2); border: 1px solid var(--gold); box-shadow: 0 0 60px rgba(212, 175, 106, 0.25);
+}
+.done-card svg { width: 64px; height: 64px; animation: spin 8s linear infinite; }
+.done-card h2 { margin: 10px 0 4px; font-size: 28px; color: var(--gold-soft); }
+.done-card p { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
+.confirm { z-index: 40; }
+.confirm .done-card h2 { margin-top: 0; font-size: 24px; }
+.primary {
+  font: inherit; font-size: 18px; font-weight: 700; border: 0; border-radius: 14px; padding: 10px 22px;
+  background: var(--gold); color: #10302b; cursor: pointer; width: 100%;
+}
+.ghost {
+  font: inherit; font-size: 17px; border: 1px solid var(--line); border-radius: 14px; padding: 9px 22px;
+  background: transparent; color: var(--text); cursor: pointer; width: 100%; margin-top: 8px;
+}
+
+/* Sheets */
+.scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 20; }
+.scrim.show { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 88vh; overflow-y: auto;
+  background: var(--bg-2); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0;
+  padding: 10px 18px max(20px, env(safe-area-inset-bottom));
+  transform: translateY(105%); transition: transform 0.25s ease;
+}
+.sheet.show { transform: translateY(0); }
+.grab { width: 44px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 10px; }
+.sheet h3 { margin: 4px 0 14px; font-size: 22px; color: var(--gold-soft); text-align: center; }
+.field { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.field:last-child { border-bottom: 0; }
+.field-label { font-size: 17px; margin-bottom: 8px; display: block; }
+.field-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.opt {
+  flex: 1; min-width: 70px; font: inherit; font-size: 16px; padding: 8px 6px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.opt.active { border-color: var(--gold); color: var(--gold-soft); background: var(--surface-2); font-weight: 700; }
+.switch { position: relative; width: 50px; height: 28px; flex: none; }
+.switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--surface-2);
+  border: 1px solid var(--line); transition: background 0.2s;
+}
+.switch span::after {
+  content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--muted); transition: transform 0.2s, background 0.2s;
+}
+.switch input:checked + span { background: var(--gold); }
+.switch input:checked + span::after { transform: translateX(-22px); background: #10302b; }
+input[type="range"] { width: 100%; accent-color: var(--gold); }
+.num-input {
+  width: 100%; font: inherit; font-size: 30px; text-align: center; padding: 8px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); outline: none;
+}
+.num-input:focus { border-color: var(--gold); }
+.text-input { font-size: 20px; }
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 16px; }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes flash { 0% { box-shadow: inset 0 0 0 0 rgba(212,175,106,0); } 30% { box-shadow: inset 0 0 120px 20px rgba(212,175,106,0.45); } 100% { box-shadow: inset 0 0 0 0 rgba(212,175,106,0); } }
+.flash { animation: flash 0.9s ease; }
+@media (max-height: 700px) {
+  .chips { padding-top: 8px; }
+  .segment { margin-top: 8px; }
+  .segment button { padding: 4px 16px; }
+  .tool { padding: 6px 12px; }
+  .controls { gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="pattern"></div>
+<div class="app" id="app">
+  <header>
+    <div class="brand">
+      <svg viewBox="18 14 64 82" aria-hidden="true" style="fill:var(--gold)"><circle cx="50" cy="22" r="4.6"/><circle cx="62" cy="25.2" r="4.6"/><circle cx="70.8" cy="34" r="4.6"/><circle cx="74" cy="46" r="4.6"/><circle cx="70.8" cy="58" r="4.6"/><circle cx="62" cy="66.8" r="4.6"/><circle cx="38" cy="66.8" r="4.6"/><circle cx="29.2" cy="58" r="4.6"/><circle cx="26" cy="46" r="4.6"/><circle cx="29.2" cy="34" r="4.6"/><circle cx="38" cy="25.2" r="4.6"/><circle cx="50" cy="70" r="6" style="fill:var(--gold-soft)"/><path d="M49 76 H51 V82 H49 Z M46 82 H54 L57 92 H43 Z"/></svg>
+      <h1>سبحة الذاكرين</h1>
+    </div>
+    <button class="icon-btn" id="openSettings" aria-label="الإعدادات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="seg-wrap">
+    <div class="segment" role="tablist">
+      <button id="modeUp" role="tab">عدّ تصاعدي</button>
+      <button id="modeDown" role="tab">عدّ تنازلي</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <p class="dhikr-text" id="dhikrText"></p>
+    <div class="ring-wrap">
+      <svg viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="90" fill="none" stroke-width="8"/>
+        <circle class="ring-bar" id="ringBar" cx="100" cy="100" r="90" fill="none" stroke-width="8" stroke-dasharray="565.49" stroke-dashoffset="565.49"/>
+      </svg>
+      <div class="ring-center">
+        <div class="count" id="count">0</div>
+        <div class="sub" id="sub"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat">الدورات<b id="rounds">0</b></div>
+      <div class="stat">المجموع<b id="total">0</b></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="tools">
+      <button class="tool" id="undoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14l-5-5 5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>تراجع</button>
+      <button class="tool" id="targetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>العدد</button>
+      <button class="tool" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>تصفير</button>
+    </div>
+    <div class="bead-row" id="beadRow">
+      <button class="bead" id="bead" aria-label="سبّح">سبّح</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+</div>
+
+<!-- Completion -->
+<div class="done" id="done">
+  <div class="done-card">
+    <svg viewBox="0 0 40 40"><g fill="none" stroke="#d4af6a" stroke-width="1.6"><path d="M20 3 L25 15 L37 20 L25 25 L20 37 L15 25 L3 20 L15 15 Z"/><path d="M8 8 L20 12.6 L32 8 L27.4 20 L32 32 L20 27.4 L8 32 L12.6 20 Z"/><circle cx="20" cy="20" r="4"/></g></svg>
+    <h2>تمّ بحمد الله</h2>
+    <p id="doneMsg">أتممت العدد المحدد</p>
+    <button class="primary" id="restartBtn">ابدأ من جديد</button>
+    <button class="ghost" id="closeDoneBtn">إغلاق</button>
+  </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="done confirm" id="confirm" role="dialog" aria-modal="true">
+  <div class="done-card">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmMsg"></p>
+    <button class="primary" id="confirmOk"></button>
+    <button class="ghost" id="confirmCancel">إلغاء</button>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- Target sheet -->
+<div class="sheet" id="targetSheet">
+  <div class="grab"></div>
+  <h3 id="targetTitle">حدّد العدد</h3>
+  <input class="num-input" id="targetInput" type="number" inputmode="numeric" min="1" max="100000">
+  <div class="presets">
+    <button class="opt" data-preset="33">33</button>
+    <button class="opt" data-preset="99">99</button>
+    <button class="opt" data-preset="100">100</button>
+    <button class="opt" data-preset="1000">1000</button>
+  </div>
+  <button class="primary" id="saveTarget">ابدأ</button>
+  <button class="ghost" data-close>إلغاء</button>
+</div>
+
+<!-- Custom dhikr sheet -->
+<div class="sheet" id="dhikrSheet">
+  <div class="grab"></div>
+  <h3>ذكر خاص</h3>
+  <input class="num-input text-input" id="dhikrInput" type="text" maxlength="60" placeholder="اكتب الذكر هنا">
+  <div style="height:14px"></div>
+  <button class="primary" id="saveDhikr">إضافة</button>
+  <button class="ghost" data-close>إلغاء</button>
+</div>
+
+<!-- Settings sheet -->
+<div class="sheet" id="settingsSheet">
+  <div class="grab"></div>
+  <h3>الإعدادات</h3>
+
+  <div class="field">
+    <span class="field-label">موضع زر التسبيح</span>
+    <div class="opts" data-setting="hand">
+      <button class="opt" data-value="right">يد يمنى</button>
+      <button class="opt" data-value="center">وسط</button>
+      <button class="opt" data-value="left">يد يسرى</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="row"><span class="field-label" style="margin:0">حجم الزر</span><span id="sizeVal" style="color:var(--muted)"></span></div>
+    <input type="range" id="sizeRange" min="110" max="230" step="10">
+  </div>
+
+  <div class="field">
+    <div class="row">
+      <div><span class="field-label" style="margin:0">التسبيح بالنقر في أي مكان</span><div class="field-note">المس الشاشة كلها للعدّ دون النظر للزر</div></div>
+      <label class="switch"><input type="checkbox" data-toggle="tapAnywhere"><span></span></label>
+    </div>
+  </div>
+
+  <div class="field" id="volumeField">
+    <div class="row">
+      <div><span class="field-label" style="margin:0">التسبيح بأزرار الصوت</span><div class="field-note">رفع الصوت يعدّ، وخفضه يتراجع</div></div>
+      <label class="switch"><input type="checkbox" data-toggle="volumeKeys"><span></span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="row">
+      <div><span class="field-label" style="margin:0">اهتزاز خفيف مع كل تسبيحة</span></div>
+      <label class="switch"><input type="checkbox" data-toggle="tickVibe"><span></span></label>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">التنبيه عند انتهاء العدد</span>
+    <div class="opts" data-setting="alert">
+      <button class="opt" data-value="vibe">اهتزاز</button>
+      <button class="opt" data-value="vibeSound">اهتزاز وصوت</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <span class="field-label">المظهر</span>
+    <div class="opts" data-setting="theme">
+      <button class="opt" data-value="night">ليلي</button>
+      <button class="opt" data-value="day">نهاري</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <button class="ghost" id="clearTotal" style="margin:0">تصفير المجموع الكلي والدورات</button>
+  </div>
+  <button class="primary" data-close style="margin-top:6px">تم</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var native = window.Android || null;
+  var CIRC = 2 * Math.PI * 90;
+
+  var DEFAULT_DHIKR = [
+    "سبحان الله", "الحمد لله", "الله أكبر", "لا إله إلا الله",
+    "أستغفر الله", "سبحان الله وبحمده", "لا حول ولا قوة إلا بالله", "اللهم صلّ على محمد"
+  ];
+
+  var defaults = {
+    mode: "up", target: 33, count: 0, rounds: 0, total: 0,
+    dhikrIndex: 0, custom: [],
+    hand: "center", size: 160, tapAnywhere: false, volumeKeys: false,
+    tickVibe: true, alert: "vibeSound", theme: "night"
+  };
+
+  var s = load();
+  var history = [];
+  var finished = false;
+
+  function load() {
+    var out = {}; var k;
+    for (k in defaults) out[k] = defaults[k];
+    try {
+      var raw = localStorage.getItem("tasbih-state");
+      if (raw) { var p = JSON.parse(raw); for (k in p) if (k in defaults) out[k] = p[k]; }
+    } catch (e) {}
+    return out;
+  }
+  function save() { try { localStorage.setItem("tasbih-state", JSON.stringify(s)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function toArabicDigits(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+
+  function allDhikr() { return DEFAULT_DHIKR.concat(s.custom); }
+
+  // ---------- Feedback ----------
+  function tick() {
+    if (s.tickVibe && native) native.vibrate(18);
+    else if (s.tickVibe && navigator.vibrate) navigator.vibrate(18);
+  }
+  function bigAlert() {
+    var pattern = [0, 450, 180, 450, 180, 900];
+    if (native) {
+      native.vibratePattern(pattern.join(","));
+      if (s.alert === "vibeSound") native.chime();
+    } else if (navigator.vibrate) navigator.vibrate(pattern);
+    var app = $("app");
+    app.classList.remove("flash"); void app.offsetWidth; app.classList.add("flash");
+  }
+
+  // ---------- Render ----------
+  function renderChips() {
+    var wrap = $("chips"); wrap.innerHTML = "";
+    allDhikr().forEach(function (d, i) {
+      var b = document.createElement("button");
+      b.className = "chip" + (i === s.dhikrIndex ? " active" : "");
+      b.textContent = d;
+      b.onclick = function () { s.dhikrIndex = i; save(); renderChips(); render(); };
+      if (i >= DEFAULT_DHIKR.length) {
+        var t; b.addEventListener("touchstart", function () {
+          t = setTimeout(function () {
+            askConfirm("حذف هذا الذكر؟", "«" + d + "»", "حذف", function () {
+              s.custom.splice(i - DEFAULT_DHIKR.length, 1);
+              if (s.dhikrIndex >= allDhikr().length) s.dhikrIndex = 0;
+              save(); renderChips(); render();
+            });
+          }, 650);
+        });
+        b.addEventListener("touchend", function () { clearTimeout(t); });
+      }
+      wrap.appendChild(b);
+    });
+    var add = document.createElement("button");
+    add.className = "chip"; add.textContent = "+ ذكر خاص";
+    add.onclick = function () { $("dhikrInput").value = ""; openSheet("dhikrSheet"); };
+    wrap.appendChild(add);
+    var active = wrap.querySelector(".chip.active");
+    if (active) active.scrollIntoView({ inline: "center", block: "nearest" });
+  }
+
+  function render() {
+    var list = allDhikr();
+    if (s.dhikrIndex >= list.length) s.dhikrIndex = 0;
+    $("dhikrText").textContent = list[s.dhikrIndex];
+    $("modeUp").classList.toggle("active", s.mode === "up");
+    $("modeDown").classList.toggle("active", s.mode === "down");
+
+    var shown, progress, sub;
+    if (s.mode === "down") {
+      var remaining = Math.max(0, s.target - s.count);
+      shown = remaining;
+      progress = s.target ? s.count / s.target : 0;
+      sub = "متبقٍّ من " + toArabicDigits(s.target);
+    } else {
+      shown = s.count;
+      progress = s.target ? s.count / s.target : 0;
+      sub = "من " + toArabicDigits(s.target);
+    }
+    $("count").textContent = toArabicDigits(shown);
+    $("sub").textContent = sub;
+    $("ringBar").style.strokeDashoffset = String(CIRC * (1 - Math.min(1, progress)));
+    $("rounds").textContent = toArabicDigits(s.rounds);
+    $("total").textContent = toArabicDigits(s.total);
+    $("targetTitle").textContent = s.mode === "down" ? "العدّ التنازلي يبدأ من" : "عدد التسبيحات في الدورة";
+
+    var hints = [];
+    if (s.tapAnywhere) hints.push("المس أي مكان للتسبيح");
+    if (s.volumeKeys) hints.push("أزرار الصوت مفعّلة");
+    $("hint").textContent = hints.join(" · ");
+    fitLayout();
+  }
+
+  // Size the bead and ring to the real screen so nothing overlaps on short phones
+  function fitLayout() {
+    var h = window.innerHeight, w = window.innerWidth;
+    var bead = Math.round(Math.min(s.size, Math.max(96, h * 0.21)));
+    $("bead").style.setProperty("--size", bead + "px");
+    var stage = $("stage");
+    var cs = getComputedStyle(stage);
+    var avail = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+      - $("dhikrText").offsetHeight - 8 - stage.querySelector(".stats").offsetHeight - 12;
+    var ring = Math.max(64, Math.min(w * 0.68, 290, avail));
+    document.documentElement.style.setProperty("--ring", Math.floor(ring) + "px");
+  }
+  window.addEventListener("resize", fitLayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitLayout(); });
+
+  function applySettings() {
+    document.documentElement.setAttribute("data-theme", s.theme);
+    $("beadRow").className = "bead-row " + s.hand;
+    $("sizeRange").value = s.size;
+    $("sizeVal").textContent = toArabicDigits(s.size);
+    document.querySelectorAll("[data-setting]").forEach(function (g) {
+      var key = g.getAttribute("data-setting");
+      g.querySelectorAll(".opt").forEach(function (o) {
+        o.classList.toggle("active", o.getAttribute("data-value") === s[key]);
+      });
+    });
+    document.querySelectorAll("[data-toggle]").forEach(function (c) { c.checked = !!s[c.getAttribute("data-toggle")]; });
+    if (native) {
+      native.setVolumeKeys(!!s.volumeKeys);
+      native.setTheme(s.theme);
+    }
+    render();
+  }
+
+  // ---------- Counting ----------
+  function increment() {
+    if (finished) return;
+    history.push({ count: s.count, rounds: s.rounds, total: s.total });
+    if (history.length > 200) history.shift();
+    s.count += 1; s.total += 1;
+    var c = $("count"); c.classList.add("bump"); setTimeout(function () { c.classList.remove("bump"); }, 110);
+
+    if (s.count >= s.target) {
+      s.rounds += 1;
+      bigAlert();
+      if (s.mode === "down") {
+        finished = true;
+        save(); render();
+        $("doneMsg").textContent = "أتممت " + toArabicDigits(s.target) + " من «" + allDhikr()[s.dhikrIndex] + "»";
+        $("done").classList.add("show");
+        return;
+      }
+      s.count = 0; // up mode: start the next round
+    } else {
+      tick();
+    }
+    save(); render();
+  }
+
+  function undo() {
+    var h = history.pop();
+    if (!h) return;
+    finished = false;
+    s.count = h.count; s.rounds = h.rounds; s.total = h.total;
+    save(); render();
+    if (native) native.vibrate(10);
+  }
+
+  function reset() {
+    finished = false; history = [];
+    s.count = 0; save(); render();
+    if (native) native.vibrate(30);
+  }
+
+  // Bead press — trigger on pointerdown for a fast, physical feel
+  var bead = $("bead");
+  bead.addEventListener("pointerdown", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    bead.classList.add("pressed"); increment();
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+    bead.addEventListener(ev, function () { bead.classList.remove("pressed"); });
+  });
+
+  // Tap anywhere on the stage/controls area
+  $("app").addEventListener("pointerdown", function (e) {
+    if (!s.tapAnywhere) return;
+    if (e.target.closest("button, input, .chips, header, .segment")) return;
+    increment();
+  });
+
+  // Called by the native side for hardware volume keys
+  window.onVolumeKey = function (dir) {
+    if (!s.volumeKeys) return;
+    if ($("done").classList.contains("show")) return;
+    if (dir === "up") increment(); else undo();
+  };
+  // Back button from native: close any open layer; return true if handled
+  window.onBack = function () {
+    if ($("confirm").classList.contains("show")) { closeConfirm(); return true; }
+    var open = document.querySelector(".sheet.show");
+    if (open) { closeSheets(); return true; }
+    if ($("done").classList.contains("show")) { $("done").classList.remove("show"); return true; }
+    return false;
+  };
+
+  $("undoBtn").onclick = undo;
+  $("resetBtn").onclick = reset;
+  $("modeUp").onclick = function () { if (s.mode !== "up") { s.mode = "up"; reset(); } };
+  $("modeDown").onclick = function () {
+    if (s.mode !== "down") { s.mode = "down"; reset(); openTarget(); }
+  };
+
+  // ---------- Sheets ----------
+  function openSheet(id) {
+    closeSheets(true);
+    $("scrim").classList.add("show"); $(id).classList.add("show");
+  }
+  function closeSheets(keepScrim) {
+    document.querySelectorAll(".sheet.show").forEach(function (x) { x.classList.remove("show"); });
+    if (!keepScrim) $("scrim").classList.remove("show");
+    if (document.activeElement) document.activeElement.blur();
+  }
+  $("scrim").onclick = function () { closeSheets(); };
+  document.querySelectorAll("[data-close]").forEach(function (b) { b.onclick = function () { closeSheets(); }; });
+
+  function openTarget() {
+    $("targetInput").value = s.target;
+    openSheet("targetSheet");
+  }
+  $("targetBtn").onclick = openTarget;
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.onclick = function () { $("targetInput").value = b.getAttribute("data-preset"); };
+  });
+  $("saveTarget").onclick = function () {
+    var n = parseInt($("targetInput").value, 10);
+    if (!n || n < 1) { $("targetInput").focus(); return; }
+    s.target = Math.min(n, 100000);
+    closeSheets(); reset();
+  };
+
+  $("saveDhikr").onclick = function () {
+    var t = $("dhikrInput").value.trim();
+    if (!t) { $("dhikrInput").focus(); return; }
+    s.custom.push(t); s.dhikrIndex = allDhikr().length - 1;
+    save(); closeSheets(); renderChips(); render();
+  };
+
+  $("openSettings").onclick = function () { openSheet("settingsSheet"); };
+  document.querySelectorAll("[data-setting] .opt").forEach(function (o) {
+    o.onclick = function () {
+      s[o.parentNode.getAttribute("data-setting")] = o.getAttribute("data-value");
+      save(); applySettings();
+    };
+  });
+  document.querySelectorAll("[data-toggle]").forEach(function (c) {
+    c.onchange = function () { s[c.getAttribute("data-toggle")] = c.checked; save(); applySettings(); };
+  });
+  $("sizeRange").oninput = function () { s.size = parseInt(this.value, 10); save(); applySettings(); };
+  $("clearTotal").onclick = function () {
+    askConfirm("تصفير المجموع الكلي؟", "سيُصفَّر المجموع الكلي وعدد الدورات، ولا يمكن التراجع.", "تصفير", function () {
+      s.total = 0; s.rounds = 0; save(); render();
+    });
+  };
+
+  // In-app confirmation dialog (replaces the browser's confirm(), which shows "file://")
+  var confirmCb = null;
+  function askConfirm(title, msg, okLabel, onOk) {
+    $("confirmTitle").textContent = title;
+    $("confirmMsg").textContent = msg;
+    $("confirmOk").textContent = okLabel;
+    confirmCb = onOk;
+    $("confirm").classList.add("show");
+  }
+  function closeConfirm() { $("confirm").classList.remove("show"); confirmCb = null; }
+  $("confirmOk").onclick = function () { var cb = confirmCb; closeConfirm(); if (cb) cb(); };
+  $("confirmCancel").onclick = closeConfirm;
+  $("confirm").onclick = function (e) { if (e.target === this) closeConfirm(); };
+
+  $("restartBtn").onclick = function () { $("done").classList.remove("show"); reset(); };
+  $("closeDoneBtn").onclick = function () { $("done").classList.remove("show"); };
+
+  // ---------- Web version (no native bridge) ----------
+  if (!native) {
+    $("volumeField").style.display = "none";  // browsers can't capture the volume keys
+    s.volumeKeys = false;
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+    // Keep the screen on while counting, like the Android app
+    var wakeLock = null;
+    var keepAwake = function () {
+      if (!("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+      navigator.wakeLock.request("screen").then(function (l) { wakeLock = l; }).catch(function () {});
+    };
+    document.addEventListener("visibilitychange", keepAwake);
+    keepAwake();
+  }
+
+  renderChips();
+  applySettings();
+})();
+</script>
+</body>
+</html>
